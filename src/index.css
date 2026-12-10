@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #eef2ee;
+    color: #1c231d;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Deslizadores estilo RutaVerde */
+input[type='range'].rv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].rv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #1e4d2b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].rv-slider::-webkit-slider-thumb:hover,
+input[type='range'].rv-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type='range'].rv-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #1e4d2b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 77, 43, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(30, 77, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 77, 43, 0);
+  }
+}
+
+.rv-highlight-ring {
+  animation: pulseRing 0.9s ease-out 2;
+}
